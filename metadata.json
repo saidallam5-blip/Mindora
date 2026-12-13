@@ -1,0 +1,6 @@
+{
+  "name": "Cortexa Brain & Math Studio",
+  "description": "Multilingual AI-powered brain training, procedural mental math arena, interactive logic puzzles, adaptive difficulty, and personal AI Brain Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
