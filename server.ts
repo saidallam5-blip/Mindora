@@ -33,6 +33,30 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '256kb' }));
 
+const allowedOrigins = new Set<string>([
+  'https://localhost',
+  'http://localhost',
+  'capacitor://localhost',
+]);
+if (process.env['APP_URL']) {
+  allowedOrigins.add(process.env['APP_URL'].replace(/\/+$/, ''));
+}
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  }
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+  next();
+});
+
 // Sliding-window rate limiter for AI endpoints
 const aiRateStore = new Map<string, number[]>();
 function checkRateLimit(key: string, maxRequests: number, windowMs: number): boolean {

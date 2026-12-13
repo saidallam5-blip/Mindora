@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext.tsx';
 import type { Challenge, DifficultyTier } from '../../engine/types.ts';
 import { DIFFICULTY_LABELS } from '../../i18n/translations.ts';
+import { apiUrl } from '../../lib/api.ts';
 import { auth, authFetch } from '../../lib/firebase.ts';
 
 interface ChatMsg {
@@ -134,7 +135,7 @@ export function CoachScreen() {
         };
       }
 
-      const res = await fetch('/api/ai/coach/stream', {
+      const res = await fetch(apiUrl('/api/ai/coach/stream'), {
         method: 'POST',
         headers,
         body: JSON.stringify(payload),
@@ -206,7 +207,7 @@ export function CoachScreen() {
         const token = await auth.currentUser.getIdToken();
         headers['Authorization'] = `Bearer ${token}`;
       }
-      const res = await fetch('/api/ai/generate-drills', {
+      const res = await fetch(apiUrl('/api/ai/generate-drills'), {
         method: 'POST',
         headers,
         body: JSON.stringify({

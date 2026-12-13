@@ -2,6 +2,7 @@ import { Calendar, CheckCircle2, Clock, Play, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useApp } from '../../context/AppContext.tsx';
 import { createDailySeed, getTodayUtcDateString } from '../../engine/prng.ts';
+import { apiUrl } from '../../lib/api.ts';
 
 interface LeaderboardData {
   topXp: Array<{ displayName: string; level: number; xp: number; currentStreak: number }>;
@@ -45,7 +46,7 @@ export function DailyScreen() {
     let mounted = true;
     (async () => {
       try {
-        const res = await fetch('/api/leaderboard');
+        const res = await fetch(apiUrl('/api/leaderboard'));
         if (!res.ok) throw new Error('Failed to load standings');
         const data = (await res.json()) as LeaderboardData;
         if (mounted) {
